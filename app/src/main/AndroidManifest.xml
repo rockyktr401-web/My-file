@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- STRICT PRIVACY POLICY: NO SMS, NO NOTIFICATION LISTENER, NO STORAGE, NO OVERLAY PERMISSIONS -->
+
+    <!-- Voice Recognition & Wake Word (user-controlled with instant Mic OFF switch) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Local Reminders & Foreground Service Notification (Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Internet search & web links (zero personal data upload) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Optional Contact Lookup for Voice Calls & WhatsApp (stays 100% on-device) -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- Optional Direct Call after explicit user confirmation; falls back to dialer if denied -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+
+    <!-- Alarms & Timers -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+
+    <!-- Brightness control (special system setting granted by user) -->
+    <uses-permission
+        android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- Tactile feedback -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Optional hardware feature declarations so tablets/devices without telephony or flash can install -->
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.flash"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+
+    <!-- Package visibility for discovering and launching installed apps on Android 11+ / 12+ -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+        </intent>
+        <package android:name="com.whatsapp" />
+        <package android:name="com.google.android.youtube" />
+        <package android:name="com.android.chrome" />
+        <package android:name="com.instagram.android" />
+        <package android:name="com.spotify.music" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MyApplication">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.MyApplication"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Battery-efficient, user-toggleable foreground service for "Hello Maya" wake word -->
+        <service
+            android:name=".maya.voice.WakeWordService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <!-- Strictly opt-in Accessibility Service for scroll/back/home/lock ONLY (canRetrieveWindowContent=false) -->
+        <service
+            android:name=".maya.accessibility.MayaAccessibilityService"
+            android:exported="true"
+            android:label="@string/accessibility_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/maya_accessibility_service" />
+        </service>
+
+        <!-- Local Reminder Alarm Receiver -->
+        <receiver
+            android:name=".maya.device.ReminderReceiver"
+            android:exported="false" />
+
+    </application>
+
+</manifest>

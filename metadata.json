@@ -1,0 +1,6 @@
+{
+  "name": "Maya AI",
+  "description": "Privacy-first Hindi, Hinglish, and English voice assistant with JARVIS-inspired interface, real phone voice controls, and Gemini-powered AI brain.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
